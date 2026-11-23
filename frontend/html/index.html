@@ -12,24 +12,24 @@
 
 <body>
 
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <!-- Cabeçalho (igual em todas as páginas) -->
   <header class="header">
+    <a class="site-logo" href="index.html" aria-label="FarmaRota - página inicial">FarmaRota</a>
 
-    <a class="site-logo" href="#inicio">
-    <!--Colocar imagem da logo-->
-    </a>
-
-    <nav class="index-nav">
+    <nav aria-label="Navegação principal">
       <ul class="nav-list">
-        <li><a href="#inicio">Início</a></li>
+        <li><a href="index.html" aria-current="page">Início</a></li>
         <li><a href="cadastro.html">Cadastro</a></li>
         <li><a href="consultar-medicamentos.html">Consultar medicamentos</a></li>
       </ul>
     </nav>
 
-    <a class="about-link" href="sobre.html"> Sobre o projeto</a>
+    <a class="about-link" href="sobre.html">Sobre o projeto</a>
   </header>
 
-  <main>
+  <main id="conteudo">
     
     <section class="main-section" id="inicio">
 
@@ -38,20 +38,27 @@
 
         <div class="maintext-content">
           <h1>Encontre seu medicamento gratuito</h1>
-          <p>Consulte informações de disponibilidade antes de sair de casa.</p>
+          <p>Consulte informações sobre medicamentos de uso contínuo oferecidos pelo SUS e pela Farmácia Popular.</p>
         </div>
 
         <div class="main-actions">
           <a class="button" href="consultar-medicamentos.html">Consultar medicamentos</a>
-          <a class="button" href="consultar-disponibilidade.html">Consultar disponibilidade</a>
         </div>
       </div>
 
-      <!-- Área direita: imagem (troque o arquivo em src quando tiver a definitiva) -->
+      <!-- Área direita: ilustração provisória.
+           Quando houver a imagem definitiva, troque o <svg> por:
+           <img src="../src/NOME-DA-IMAGEM.jpg" alt="Descrição da imagem"> -->
       <div class="main-image">
-        <img
-          src=""
-          alt="Imagem ilustrando uma pessoa consultando a disponibilidade de medicamentos gratuitos">
+        <svg viewBox="0 0 320 320" role="img"
+             aria-label="Ilustração de um marcador de localização com uma cruz, representando a busca por medicamentos">
+          <circle cx="160" cy="160" r="140" style="fill: var(--verde-claro)"/>
+          <ellipse cx="160" cy="262" rx="46" ry="10" style="fill: var(--borda)"/>
+          <path d="M160 52c-36 0-64 28-64 62c0 46 64 118 64 118s64-72 64-118c0-34-28-62-64-62z"
+                style="fill: var(--verde-escuro)"/>
+          <circle cx="160" cy="114" r="34" fill="#fff"/>
+          <path d="M152 94h16v14h14v16h-14v14h-16v-14h-14v-16h14z" style="fill: var(--verde-escuro)"/>
+        </svg>
       </div>
 
     </section>
@@ -59,24 +66,31 @@
     <!-- ========== SEÇÃO DE BENEFÍCIOS ========== -->
     <section class="benefits-section" id="beneficios">
 
-      <article class="benefit-card">
+      <article class="card card-accent benefit-card">
         <h2>Mais praticidade</h2>
-        <p>Encontre onde o medicamento está disponível perto de você.</p>
+        <p>Reúna em um só lugar as informações sobre medicamentos gratuitos de uso contínuo.</p>
       </article>
 
-      <article class="benefit-card">
-        <h2>Cuidado e Confiança</h2>
-        <p>Informações verificadas para apoiar sua saúde e bem-estar.</p>
+      <article class="card card-accent benefit-card">
+        <h2>Cuidado e confiança</h2>
+        <p>Informações organizadas para apoiar sua saúde e bem-estar.</p>
       </article>
 
-      <article class="benefit-card">
+      <article class="card card-accent benefit-card">
         <h2>Tempo e dinheiro</h2>
-        <p>Evite deslocamentos desnecessários e planeje sua ida com segurança.</p>
+        <p>Planeje sua ida à unidade de saúde e evite deslocamentos desnecessários.</p>
       </article>
 
     </section>
 
   </main>
+
+  <footer class="footer">
+    <p>
+      FarmaRota é um projeto universitário em desenvolvimento. As informações exibidas
+      são demonstrativas e não indicam a disponibilidade de medicamentos em nenhuma unidade.
+    </p>
+  </footer>
 
 </body>
 </html>

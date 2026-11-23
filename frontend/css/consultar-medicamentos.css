@@ -24,14 +24,6 @@
   color: var(--texto-suave);
 }
 
-.demo-note {
-  padding: 10px 14px;
-  border-left: 4px solid var(--verde-escuro);
-  border-radius: 6px;
-  background-color: var(--verde-claro);
-  font-size: 0.95rem;
-}
-
 /* Pesquisa e filtros */
 .search-panel {
   padding: 24px 28px 28px;
@@ -86,10 +78,6 @@
 
 .search-clear:hover {
   background-color: var(--borda);
-}
-
-.search-clear[hidden] {
-  display: none;
 }
 
 .filters {
@@ -162,10 +150,6 @@
   color: var(--texto-suave);
 }
 
-.state-message[hidden] {
-  display: none;
-}
-
 .state-message p {
   margin: 0;
   line-height: 1.6;
@@ -184,17 +168,13 @@
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
   gap: 20px;
 }
 
+/* Usa .card e .card-accent do global.css (aplicados pelo JavaScript) */
 .med-card {
-  height: 100%;
   padding: 22px;
-  border: 1px solid var(--borda);
-  border-top: 4px solid var(--verde-escuro);
-  border-radius: 16px;
-  background-color: #fff;
   transition: box-shadow 0.2s;
 }
 
@@ -264,7 +244,28 @@
 }
 
 .med-card-note {
+  margin: 14px 0 0;
   font-size: 0.9rem;
   color: var(--texto-suave);
 }
 
+
+/* Celular */
+@media (max-width: 600px) {
+  .consulta-page {
+    padding: 36px 16px 50px;
+  }
+
+  .consulta-intro h1 {
+    font-size: 1.8rem;
+  }
+
+  .search-panel {
+    padding: 20px 16px 22px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

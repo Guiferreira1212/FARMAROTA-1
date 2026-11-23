@@ -12,14 +12,13 @@
 
 <body>
 
-  <!-- Cabeçalho (mesma estrutura da página inicial) -->
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <!-- Cabeçalho (igual em todas as páginas) -->
   <header class="header">
+    <a class="site-logo" href="index.html" aria-label="FarmaRota - página inicial">FarmaRota</a>
 
-    <a class="site-logo" href="../html/index.html">
-    <!--Colocar imagem da logo-->
-    </a>
-
-    <nav class="index-nav">
+    <nav aria-label="Navegação principal">
       <ul class="nav-list">
         <li><a href="index.html">Início</a></li>
         <li><a href="cadastro.html" aria-current="page">Cadastro</a></li>
@@ -30,7 +29,7 @@
     <a class="about-link" href="sobre.html">Sobre o projeto</a>
   </header>
 
-  <main class="signup-page">
+  <main class="signup-page" id="conteudo">
 
     <!-- Introdução -->
     <section class="signup-intro">
@@ -124,16 +123,16 @@
       <fieldset class="form-group form-group-soft" id="dados-estabelecimento" hidden>
 
         <legend>Dados do estabelecimento</legend>
-        <p class="group-note">Preencha somente se você escolheu o cadastro de representante.</p>
+        <p class="group-note">Informe os dados da farmácia ou unidade de saúde que você representa.</p>
 
         <div class="form-row">
           <div class="field">
-            <label for="estabelecimento">Nome da farmácia ou unidade</label>
+            <label for="estabelecimento">Nome da farmácia ou unidade <span aria-hidden="true">*</span></label>
             <input type="text" id="estabelecimento" name="estabelecimento" autocomplete="organization">
           </div>
 
           <div class="field">
-            <label for="cidade">Cidade</label>
+            <label for="cidade">Cidade <span aria-hidden="true">*</span></label>
             <input type="text" id="cidade" name="cidade" autocomplete="address-level2">
           </div>
         </div>
@@ -143,22 +142,30 @@
 
       <div class="form-actions">
         
-        <button class="submit-button" type="button">Criar conta</button>
+        <button class="submit-button" type="submit">Criar conta</button>
         <p class="demo-note" role="note">
           Versão demonstrativa: este formulário ainda não envia nem armazena os dados informados.
         </p>
       </div>
 
       <div class="form-links">
-        <a href="login.html">Já tem uma conta? Entre aqui</a>
+        <!-- TODO: quando a página de login existir, trocar o <span> por:
+             <a href="login.html">Já tem uma conta? Entre aqui</a> -->
+        <span>Já tem uma conta? O login estará disponível em breve.</span>
         <a href="index.html">Voltar para a página inicial</a>
       </div>
 
     </form>
   </main>
 
+  <footer class="footer">
+    <p>
+      FarmaRota é um projeto universitário em desenvolvimento. As informações exibidas
+      são demonstrativas e não indicam a disponibilidade de medicamentos em nenhuma unidade.
+    </p>
+  </footer>
+
   <script src="../js/cadastro.js"></script>
 
-</body>
 </body>
 </html>

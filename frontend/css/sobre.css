@@ -1,0 +1,208 @@
+/* Seções: o fundo ocupa a largura toda e o conteúdo fica limitado a 1100px */
+.about-section {
+  padding: 50px max(20px, calc((100% - 1100px) / 2));
+}
+
+.about-section-soft {
+  background-color: var(--verde-claro);
+}
+
+.section-head {
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  margin: 0 0 10px;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  color: var(--verde-escuro);
+}
+
+.section-head p {
+  max-width: 680px;
+  margin: 0 0 10px;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+.section-head p:last-child {
+  margin-bottom: 0;
+}
+
+/* Apresentação */
+.about-hero {
+  padding-top: 60px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: stretch;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px;
+  border-radius: 20px;
+  background-color: var(--verde-claro);
+}
+
+.hero-text h1 {
+  margin: 0 0 16px;
+  font-size: 2.6rem;
+  line-height: 1.15;
+  color: var(--verde-escuro);
+}
+
+.hero-text p {
+  max-width: 520px;
+  margin: 0 0 24px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+.hero-summary {
+  display: flex;
+  align-items: center;
+  padding: 32px;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background-color: #fff;
+}
+
+.hero-summary dl {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+}
+
+.hero-summary dt {
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--verde-escuro);
+}
+
+.hero-summary dd {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+/* Cards (a base .card e .card-accent está no global.css) */
+.card-grid {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.card-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--verde-escuro);
+}
+
+.card p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+/* Etapas */
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background-color: var(--verde-escuro);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Impacto */
+.impact-item {
+  border-left: 4px solid var(--verde-escuro);
+}
+
+/* Equipe */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-card {
+  text-align: center;
+}
+
+.team-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 16px;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background-color: var(--verde-claro);
+  color: var(--texto-suave);
+  object-fit: cover;
+}
+
+.team-card h3 {
+  color: var(--texto);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text {
+    padding: 32px 24px;
+  }
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  .about-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .card-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text h1 {
+    font-size: 2.1rem;
+  }
+
+  .section-head h2 {
+    font-size: 1.5rem;
+  }
+}

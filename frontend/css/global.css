@@ -1,3 +1,8 @@
+/* ==========================================================
+   GLOBAL.CSS — estilos compartilhados por TODAS as páginas
+   Carregue este arquivo antes do CSS específico de cada página.
+   ========================================================== */
+
 :root {
   --verde-escuro: #0f5c4d;
   --verde-hover: #0b463a;
@@ -6,17 +11,34 @@
   --texto: #1f2d2a;
   --texto-suave: #4a5c57;
   --borda: #d5e5de;
+  --erro: #b3261e;
+  --erro-claro: #fdecea;
 }
 
 * {
   box-sizing: border-box;
 }
 
+/* Garante que o atributo hidden sempre esconda o elemento,
+   mesmo quando uma classe define "display" */
+[hidden] {
+  display: none !important;
+}
+
+/* O body ocupa a altura toda da tela: o rodapé fica embaixo
+   mesmo nas páginas com pouco conteúdo */
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--texto);
   background-color: var(--fundo);
+}
+
+main {
+  flex: 1;
 }
 
 a:focus-visible,
@@ -25,7 +47,25 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* Cabeçalho */
+/* Link "Ir para o conteúdo": só aparece quando recebe foco pelo teclado */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: var(--verde-escuro);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Cabeçalho ---------- */
 
 .header {
   padding: 16px 40px;
@@ -37,10 +77,15 @@ button:focus-visible {
   border-bottom: 1px solid var(--borda);
 }
 
+/* Logo provisório em texto.
+   Quando houver imagem, troque o texto por:
+   <img src="../src/logo.svg" alt="FarmaRota" width="160" height="44"> */
 .site-logo {
-  display: block;
-  width: 160px;
-  height: 44px;
+  justify-self: start;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--verde-escuro);
+  text-decoration: none;
 }
 
 .nav-list {
@@ -87,11 +132,72 @@ button:focus-visible {
   transition: background-color 0.2s;
 }
 
-.about-link:hover {
+.about-link:hover,
+.about-link[aria-current="page"] {
   background-color: var(--verde-claro);
 }
 
-/* Responsividade do cabeçalho */
+/* ---------- Rodapé ---------- */
+
+.footer {
+  padding: 24px 20px;
+  border-top: 1px solid var(--borda);
+  background-color: #fff;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+.footer p {
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* ---------- Componentes reutilizáveis ---------- */
+
+/* Botão principal (links com aparência de botão) */
+.button {
+  display: inline-block;
+  padding: 13px 24px;
+  border: 1px solid var(--verde-escuro);
+  border-radius: 10px;
+  background-color: var(--verde-escuro);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background-color: var(--verde-hover);
+}
+
+/* Cartão básico: cada página ajusta espaçamento e detalhes */
+.card {
+  padding: 24px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background-color: #fff;
+}
+
+.card-accent {
+  border-top: 4px solid var(--verde-escuro);
+}
+
+/* Aviso de que o conteúdo é demonstrativo */
+.demo-note {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--verde-escuro);
+  border-radius: 6px;
+  background-color: var(--verde-claro);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+/* ---------- Responsividade do cabeçalho ---------- */
 
 @media (max-width: 900px) {
   .header {
@@ -101,6 +207,7 @@ button:focus-visible {
     gap: 12px;
   }
 
+  .site-logo,
   .about-link {
     justify-self: center;
   }

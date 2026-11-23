@@ -8,16 +8,19 @@
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/consultar-medicamentos.css">
 
+  <!-- A ordem importa: dados.js cria MEDICAMENTOS_DEMO, usado pelo outro arquivo -->
+  <script src="../js/dados.js" defer></script>
   <script src="../js/consultar-medicamentos.js" defer></script>
-  
 </head>
 <body>
 
-  <!-- Cabeçalho (igual ao das outras páginas) -->
-  <header class="header">
-    <a class="site-logo" href="index.html" aria-label="FarmaRota - página inicial"></a>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-    <nav class="index-nav" aria-label="Navegação principal">
+  <!-- Cabeçalho (igual em todas as páginas) -->
+  <header class="header">
+    <a class="site-logo" href="index.html" aria-label="FarmaRota - página inicial">FarmaRota</a>
+
+    <nav aria-label="Navegação principal">
       <ul class="nav-list">
         <li><a href="index.html">Início</a></li>
         <li><a href="cadastro.html">Cadastro</a></li>
@@ -28,7 +31,7 @@
     <a class="about-link" href="sobre.html">Sobre o projeto</a>
   </header>
 
-  <main class="consulta-page">
+  <main class="consulta-page" id="conteudo">
 
     <!-- Introdução -->
     <section class="consulta-intro">
@@ -82,17 +85,26 @@
         <p class="results-count" id="contagem-resultados" aria-live="polite"></p>
       </div>
 
-      <div class="state-message" id="mensagem-estado">
+      <div class="state-message" id="mensagem-estado" hidden>
         <p class="state-title" id="mensagem-titulo"></p>
         <p id="mensagem-texto"></p>
       </div>
 
       <ul class="med-grid" id="lista-resultados"></ul>
+
+      <noscript>
+        <p class="state-message">Ative o JavaScript do navegador para pesquisar os medicamentos.</p>
+      </noscript>
     </section>
 
   </main>
-  
-  
+
+  <footer class="footer">
+    <p>
+      FarmaRota é um projeto universitário em desenvolvimento. As informações exibidas
+      são demonstrativas e não indicam a disponibilidade de medicamentos em nenhuma unidade.
+    </p>
+  </footer>
 
 </body>
 </html>

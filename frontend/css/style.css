@@ -1,3 +1,7 @@
+/* ==========================================================
+   STYLE.CSS — página inicial (index.html)
+   ========================================================== */
+
 /* Área principal */
 .main-section {
   max-width: 1200px;
@@ -36,39 +40,17 @@
   color: var(--texto-suave);
 }
 
-/* Botões */
 .main-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
 }
 
-.button {
-  padding: 13px 24px;
-  border: 1px solid var(--verde-escuro);
-  border-radius: 10px;
-  background-color: var(--verde-escuro);
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.2s;
-}
-
-.button:hover {
-  background-color: var(--verde-hover);
-}
-
-.button + .button {
-  background-color: #fff;
-  color: var(--verde-escuro);
-}
-
-.button + .button:hover {
-  background-color: var(--verde-claro);
-}
-
-/* Imagem */
+/* Imagem (ilustração provisória em SVG) */
 .main-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 380px;
   border: 1px solid var(--borda);
   border-radius: 24px;
@@ -77,6 +59,15 @@
   overflow: hidden;
 }
 
+.main-image svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  padding: 20px;
+}
+
+/* Usado quando a imagem definitiva (<img>) substituir o SVG */
 .main-image img {
   display: block;
   width: 100%;
@@ -85,7 +76,7 @@
   object-fit: cover;
 }
 
-/* Benefícios */
+/* Benefícios (usam .card e .card-accent do global.css) */
 .benefits-section {
   max-width: 1200px;
   margin: 0 auto;
@@ -97,10 +88,6 @@
 
 .benefit-card {
   padding: 28px 24px;
-  border: 1px solid var(--borda);
-  border-top: 4px solid var(--verde-escuro);
-  border-radius: 16px;
-  background-color: #fff;
   text-align: center;
   transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -120,4 +107,45 @@
   margin: 0;
   line-height: 1.6;
   color: var(--texto-suave);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .benefit-card {
+    transition: none;
+  }
+
+  .benefit-card:hover {
+    transform: none;
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .main-section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 20px 20px;
+  }
+
+  .main-image,
+  .main-image img {
+    min-height: 280px;
+  }
+
+  .benefits-section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 20px 50px;
+  }
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  .maintext-content {
+    padding: 28px 22px;
+  }
+
+  .maintext-content h1 {
+    font-size: 2.1rem;
+  }
 }
