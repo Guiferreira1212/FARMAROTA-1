@@ -232,25 +232,61 @@ function validarFormulario() {
   return primeiroInvalido;
 }
 
-function tratarEnvio(evento) {
-  // Impede o envio padrão do formulário (recarregar a página)
+async function tratarEnvio(evento) {
   evento.preventDefault();
 
   const primeiroInvalido = validarFormulario();
-
   if (primeiroInvalido !== null) {
     mostrarFeedback("erro", "Corrija os campos destacados para continuar.");
     primeiroInvalido.focus();
     return;
   }
 
-  // TODO BACKEND: quando a API existir, enviar os dados aqui com fetch()
-  // (POST para a rota de cadastro) e só então mostrar a mensagem de sucesso.
-  mostrarFeedback(
-    "sucesso",
-    "Validação concluída: os dados estão no formato correto. " +
-    "A conta ainda não foi criada, pois esta versão não envia nem armazena as informações."
-  );
+  const tipo = formulario.querySelector('input[name="tipo-cadastro"]:checked').value;
+  const dados = {
+    nome: campoNome.value.trim(),
+    email: campoEmail.value.trim(),
+    telefone: campoTelefone.value.trim() || null,
+    senha: campoSenha.value,
+    confirmar_senha: campoConfirmarSenha.value,
+    tipo_cadastro: tipo,
+    estabelecimento: tipo === "representante" ? campoEstabelecimento.value.trim() : null,
+    cidade: tipo === "representante" ? campoCidade.value.trim() : null
+  };
+
+  botaoCadastro.disabled = true;
+  botaoCadastro.textContent = "Enviando...";
+  limparFeedback();
+
+  try {
+    const resposta = await fetch("http://127.0.0.1:8000/api/usuarios/cadastro", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados)
+    });
+    const resultado = await resposta.json();
+
+    if (!resposta.ok) {
+      const mensagem = typeof resultado.detail === "string"
+        ? resultado.detail
+        : (Array.isArray(resultado.detail)
+          ? resultado.detail.map(item => item.msg).join(" ")
+          : "Não foi possível realizar o cadastro.");
+      throw new Error(mensagem);
+    }
+
+    formulario.reset();
+    atualizarTipoCadastro();
+    mostrarFeedback("sucesso", "Conta criada com sucesso! Bem-vindo(a), " + resultado.nome + ".");
+  } catch (erro) {
+    mostrarFeedback("erro", erro.message === "Failed to fetch"
+      ? "Não foi possível conectar à API. Confira se o servidor FastAPI está iniciado."
+      : erro.message);
+  } finally {
+    botaoCadastro.disabled = false;
+    botaoCadastro.textContent = "Criar conta";
+  }
+
   areaFeedback.scrollIntoView({ block: "center" });
 }
 

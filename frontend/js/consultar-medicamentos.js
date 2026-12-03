@@ -27,15 +27,11 @@ let medicamentos = [];
    ORIGEM DOS DADOS
    ========================================================== */
 
-// TODO BACKEND: trocar o corpo desta função por uma chamada à API, por exemplo:
-//   const resposta = await fetch("/api/medicamentos");
-//   if (!resposta.ok) throw new Error("Falha ao buscar medicamentos");
-//   return await resposta.json();
-// O resto do arquivo não precisa mudar, desde que a API devolva objetos com
-// os mesmos campos de dados.js (nome, principioAtivo, categoria, apresentacao,
-// programas e descricao).
+// Busca os medicamentos cadastrados no banco SQLite por meio da API FastAPI.
 async function buscarMedicamentos() {
-  return MEDICAMENTOS_DEMO;
+  const resposta = await fetch("http://127.0.0.1:8000/api/medicamentos");
+  if (!resposta.ok) throw new Error("Falha ao buscar medicamentos na API.");
+  return await resposta.json();
 }
 
 /* ==========================================================
