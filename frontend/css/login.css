@@ -1,0 +1,157 @@
+/* ==========================================================
+   LOGIN.CSS — página de login (login.html)
+   Usa global.css (cabeçalho, .card, .demo-note) e cadastro.css
+   (.field, .field-error, .form-feedback, .submit-button).
+   Aqui ficam só os estilos específicos do login.
+   ========================================================== */
+
+.login-page {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 50px 20px 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* O cartão usa .card e .card-accent do global.css */
+.login-card {
+  padding: 36px 32px 32px;
+  box-shadow: 0 6px 20px rgba(15, 92, 77, 0.06);
+}
+
+.login-intro {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.login-intro h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--verde-escuro);
+}
+
+.login-intro p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+/* Formulário */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* No cadastro cada .field tem margem em cima; aqui o espaço vem do gap */
+.login-form .field {
+  margin-top: 0;
+}
+
+.login-form .submit-button {
+  align-self: stretch;
+}
+
+/* Campo de senha com o botão Mostrar/Ocultar dentro */
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  width: 100%;
+  padding-right: 100px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--verde-claro);
+  color: var(--verde-escuro);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.toggle-password:hover {
+  background-color: var(--borda);
+}
+
+/* "Lembrar de mim" e "Esqueceu sua senha?" */
+.login-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--verde-escuro);
+}
+
+/* Botão com aparência de link (igual aos links dos formulários) */
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--verde-escuro);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--verde-hover);
+}
+
+/* Link para o cadastro */
+.login-signup {
+  margin: 22px 0 0;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.login-signup a {
+  color: var(--verde-escuro);
+  font-weight: 600;
+}
+
+.login-signup a:hover {
+  color: var(--verde-hover);
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  .login-page {
+    padding: 36px 16px 50px;
+  }
+
+  .login-card {
+    padding: 28px 20px 24px;
+  }
+
+  .login-intro h1 {
+    font-size: 1.6rem;
+  }
+}
