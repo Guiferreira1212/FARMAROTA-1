@@ -31,7 +31,7 @@ app.add_middleware(
     "http://localhost:5501",
     "http://127.0.0.1:8000",
     "http://localhost:8000",
-    "https://farmarota-ff5gxaca6-guiferreira1212.vercel.app",
+    "https://farmarota-kogld4bcy-guiferreira1212.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
