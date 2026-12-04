@@ -14,7 +14,7 @@ const opcoesTipoCadastro = document.querySelectorAll('input[name="tipo-cadastro"
 
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TAMANHO_MINIMO_SENHA = 8;
-
+const API_URL = "https://farmarota-api.onrender.com";
 // Campos na mesma ordem em que aparecem na página
 const campos = [
   campoNome,
@@ -259,11 +259,11 @@ async function tratarEnvio(evento) {
   limparFeedback();
 
   try {
-    const resposta = await fetch("http://127.0.0.1:8000/api/usuarios/cadastro", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(dados)
-    });
+  const resposta = await fetch(`${API_URL}/api/usuarios/cadastro`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(dados)
+});
     const resultado = await resposta.json();
 
     if (!resposta.ok) {
@@ -280,7 +280,7 @@ async function tratarEnvio(evento) {
     mostrarFeedback("sucesso", "Conta criada com sucesso! Bem-vindo(a), " + resultado.nome + ".");
   } catch (erro) {
     mostrarFeedback("erro", erro.message === "Failed to fetch"
-      ? "Não foi possível conectar à API. Confira se o servidor FastAPI está iniciado."
+      ? "Não foi possível conectar ao servidor. Tente novamente em instantes."
       : erro.message);
   } finally {
     botaoCadastro.disabled = false;

@@ -4,12 +4,28 @@ from sqlalchemy.orm import Session
 from backend.database import get_db
 from backend.models.medicamento import Medicamento
 from backend.schemas.medicamento import MedicamentoResposta
+from fastapi import Depends, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from backend.services.seguranca import verificar_token
 
 router = APIRouter(prefix="/api/medicamentos", tags=["Medicamentos"])
+bearer_scheme = HTTPBearer(auto_error=False)
 
+
+def obter_usuario_logado(
+    credenciais: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+) -> str:
+    if credenciais is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Faça login para continuar."
+        )
+
+    return verificar_token(credenciais.credentials)
 
 @router.get("", response_model=list[MedicamentoResposta])
 def listar_medicamentos(
+    usuario_email: str = Depends(obter_usuario_logado),
     q: str | None = Query(default=None, description="Busca por nome ou princípio ativo"),
     programa: str | None = None,
     categoria: str | None = None,

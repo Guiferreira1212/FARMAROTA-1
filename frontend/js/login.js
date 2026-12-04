@@ -1,7 +1,6 @@
 /* ==========================================================
-   LOGIN — somente validações e interações do frontend.
-   TODO BACKEND: a autenticação de verdade ainda não existe.
-   ========================================================== */
+LOGIN — validações e autenticação com a API FarmaRota.
+========================================================== */
 
 const formulario = document.getElementById("formulario-login");
 const campoEmail = document.getElementById("email");
@@ -10,172 +9,210 @@ const botaoAlternarSenha = document.getElementById("alternar-senha");
 const botaoEsqueciSenha = document.getElementById("botao-esqueci-senha");
 const areaFeedback = document.getElementById("feedback-login");
 
+const API_URL = "https://farmarota-api.onrender.com";
+
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Campos na mesma ordem em que aparecem na página
 const campos = [campoEmail, campoSenha];
 
-// Associa o id de cada campo à função que valida esse campo
 const regras = {
-  "email": obterErroEmail,
-  "senha": obterErroSenha
+"email": obterErroEmail,
+"senha": obterErroSenha
 };
 
-// Classe CSS de cada tipo de mensagem geral
-// (.form-feedback-erro vem do cadastro.css e .demo-note, do global.css)
 const CLASSE_POR_TIPO = {
-  erro: "form-feedback-erro",
-  info: "demo-note"
+erro: "form-feedback-erro",
+info: "demo-note"
 };
 
 /* ==========================================================
-   REGRAS DE VALIDAÇÃO
-   Cada função devolve a mensagem de erro ou "" se estiver correto.
-   ========================================================== */
+REGRAS DE VALIDAÇÃO
+========================================================== */
+
 function obterErroEmail() {
-  const email = campoEmail.value.trim();
-  if (email === "") return "Informe seu e-mail.";
-  if (!REGEX_EMAIL.test(email)) return "Digite um e-mail válido, como nome@exemplo.com.";
-  return "";
+const email = campoEmail.value.trim();
+
+if (email === "") return "Informe seu e-mail.";
+if (!REGEX_EMAIL.test(email)) {
+return "Digite um e-mail válido, como nome@exemplo.com.";
+}
+
+return "";
 }
 
 function obterErroSenha() {
-  if (campoSenha.value === "") return "Informe sua senha.";
-  return "";
+if (campoSenha.value === "") return "Informe sua senha.";
+return "";
 }
 
 /* ==========================================================
-   EXIBIÇÃO DE ERROS
-   ========================================================== */
+EXIBIÇÃO DE ERROS
+========================================================== */
+
 function mostrarErro(campo, mensagem) {
-  const idErro = campo.id + "-erro";
-  let erro = document.getElementById(idErro);
+const idErro = campo.id + "-erro";
+let erro = document.getElementById(idErro);
 
-  if (erro === null) {
-    erro = document.createElement("p");
-    erro.id = idErro;
-    erro.className = "field-error";
-    // Usa o .field (e não o pai direto) para a mensagem ficar abaixo
-    // do campo de senha, e não dentro da caixa do botão Mostrar
-    campo.closest(".field").appendChild(erro);
-  }
+if (erro === null) {
+erro = document.createElement("p");
+erro.id = idErro;
+erro.className = "field-error";
+campo.closest(".field").appendChild(erro);
+}
 
-  erro.textContent = mensagem;
-  campo.setAttribute("aria-invalid", "true");
-  campo.setAttribute("aria-describedby", idErro);
+erro.textContent = mensagem;
+campo.setAttribute("aria-invalid", "true");
+campo.setAttribute("aria-describedby", idErro);
 }
 
 function limparErro(campo) {
-  const erro = document.getElementById(campo.id + "-erro");
+const erro = document.getElementById(campo.id + "-erro");
 
-  if (erro !== null) erro.remove();
-  campo.removeAttribute("aria-invalid");
-  campo.removeAttribute("aria-describedby");
+if (erro !== null) erro.remove();
+
+campo.removeAttribute("aria-invalid");
+campo.removeAttribute("aria-describedby");
 }
 
 function mostrarFeedback(tipo, texto) {
-  areaFeedback.className = "form-feedback " + CLASSE_POR_TIPO[tipo];
-  areaFeedback.textContent = texto;
+areaFeedback.className = "form-feedback " + CLASSE_POR_TIPO[tipo];
+areaFeedback.textContent = texto;
 }
 
 function limparFeedback() {
-  areaFeedback.className = "form-feedback";
-  areaFeedback.textContent = "";
+areaFeedback.className = "form-feedback";
+areaFeedback.textContent = "";
 }
 
 /* ==========================================================
-   VALIDAÇÃO E ENVIO
-   ========================================================== */
+VALIDAÇÃO E ENVIO
+========================================================== */
+
 function validarCampo(campo) {
-  const mensagem = regras[campo.id]();
+const mensagem = regras[campo.id]();
 
-  if (mensagem !== "") {
-    mostrarErro(campo, mensagem);
-    return false;
-  }
-
-  limparErro(campo);
-  return true;
+if (mensagem !== "") {
+mostrarErro(campo, mensagem);
+return false;
 }
 
-// Valida todos os campos e devolve o primeiro inválido (ou null)
+limparErro(campo);
+return true;
+}
+
 function validarFormulario() {
-  let primeiroInvalido = null;
+let primeiroInvalido = null;
 
-  campos.forEach(function (campo) {
-    const valido = validarCampo(campo);
-    if (!valido && primeiroInvalido === null) {
-      primeiroInvalido = campo;
-    }
-  });
+campos.forEach(function (campo) {
+const valido = validarCampo(campo);
 
-  return primeiroInvalido;
+if (!valido && primeiroInvalido === null) {
+  primeiroInvalido = campo;
 }
 
-function tratarEnvio(evento) {
-  // Impede o envio padrão do formulário (recarregar a página)
-  evento.preventDefault();
+});
 
-  const primeiroInvalido = validarFormulario();
+return primeiroInvalido;
+}
 
-  if (primeiroInvalido !== null) {
-    mostrarFeedback("erro", "Corrija os campos destacados para continuar.");
-    primeiroInvalido.focus();
-    return;
-  }
+async function tratarEnvio(evento) {
+evento.preventDefault();
 
-  // TODO BACKEND: aqui entrará o fetch() com e-mail, senha e a opção
-  // "lembrar de mim" para a rota de login. Só depois da resposta do
-  // servidor será possível dizer que o usuário entrou na conta.
-  mostrarFeedback(
-    "info",
-    "Os dados estão no formato correto, mas o login ainda não está conectado ao " +
-    "servidor. Nenhuma conta foi acessada."
-  );
+const primeiroInvalido = validarFormulario();
+
+if (primeiroInvalido !== null) {
+mostrarFeedback("erro", "Corrija os campos destacados para continuar.");
+primeiroInvalido.focus();
+return;
+}
+
+const botaoEntrar = formulario.querySelector(
+'button[type="submit"]'
+);
+
+botaoEntrar.disabled = true;
+botaoEntrar.textContent = "Entrando...";
+
+try {
+const resposta = await fetch(`${API_URL}/api/auth/login`, {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+email: campoEmail.value.trim(),
+senha: campoSenha.value
+})
+});
+
+const dados = await resposta.json();
+
+if (!resposta.ok) {
+  throw new Error(dados.detail || "Não foi possível entrar.");
+}
+
+sessionStorage.setItem("access_token", dados.access_token);
+sessionStorage.setItem("usuario", JSON.stringify(dados.usuario));
+
+mostrarFeedback("info", "Login realizado com sucesso!");
+
+window.location.href = "index.html";
+
+} catch (erro) {
+mostrarFeedback(
+"erro",
+erro.message === "Failed to fetch"
+? "Não foi possível conectar ao servidor."
+: erro.message
+);
+
+} finally {
+botaoEntrar.disabled = false;
+botaoEntrar.textContent = "Entrar";
+}
 }
 
 /* ==========================================================
-   MOSTRAR / OCULTAR SENHA E "ESQUECEU SUA SENHA?"
-   ========================================================== */
-function alternarVisibilidadeSenha() {
-  const estavaVisivel = campoSenha.type === "text";
+MOSTRAR / OCULTAR SENHA E RECUPERAÇÃO
+========================================================== */
 
-  campoSenha.type = estavaVisivel ? "password" : "text";
-  botaoAlternarSenha.textContent = estavaVisivel ? "Mostrar" : "Ocultar";
+function alternarVisibilidadeSenha() {
+const estavaVisivel = campoSenha.type === "text";
+
+campoSenha.type = estavaVisivel ? "password" : "text";
+botaoAlternarSenha.textContent = estavaVisivel ? "Mostrar" : "Ocultar";
 }
 
 function avisarRecuperacaoIndisponivel() {
-  // TODO BACKEND: trocar por um link para a página de recuperação de senha
-  mostrarFeedback(
-    "info",
-    "A recuperação de senha ainda não está disponível: ela depende do servidor."
-  );
+mostrarFeedback(
+"info",
+"A recuperação de senha ainda não está disponível."
+);
 }
 
 /* ==========================================================
-   EVENTOS E INICIALIZAÇÃO
-   ========================================================== */
+EVENTOS E INICIALIZAÇÃO
+========================================================== */
+
 function revalidarSeTiverErro(campo) {
-  if (campo.hasAttribute("aria-invalid")) {
-    validarCampo(campo);
-  }
+if (campo.hasAttribute("aria-invalid")) {
+validarCampo(campo);
+}
 }
 
 function configurarEventos() {
-  formulario.addEventListener("submit", tratarEnvio);
+formulario.addEventListener("submit", tratarEnvio);
 
-  // Qualquer digitação apaga o aviso geral, que pode ficar desatualizado
-  formulario.addEventListener("input", limparFeedback);
+formulario.addEventListener("input", limparFeedback);
 
-  // Quando o usuário corrige um campo com erro, a mensagem some
-  campos.forEach(function (campo) {
-    campo.addEventListener("input", function () {
-      revalidarSeTiverErro(campo);
-    });
-  });
+campos.forEach(function (campo) {
+campo.addEventListener("input", function () {
+revalidarSeTiverErro(campo);
+});
+});
 
-  botaoAlternarSenha.addEventListener("click", alternarVisibilidadeSenha);
-  botaoEsqueciSenha.addEventListener("click", avisarRecuperacaoIndisponivel);
+botaoAlternarSenha.addEventListener("click", alternarVisibilidadeSenha);
+botaoEsqueciSenha.addEventListener("click", avisarRecuperacaoIndisponivel);
 }
 
 configurarEventos();
