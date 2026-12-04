@@ -5,8 +5,16 @@
       "destination": "/frontend/html/index.html"
     },
     {
+      "source": "/css/(.*)",
+      "destination": "/frontend/css/$1"
+    },
+    {
+      "source": "/js/(.*)",
+      "destination": "/frontend/js/$1"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/frontend/$1"
+      "destination": "/frontend/html/$1"
     }
   ]
 }
