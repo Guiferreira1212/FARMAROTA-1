@@ -5,7 +5,8 @@ from backend.database import Base, engine
 from backend.models import Medicamento, Usuario  # registra os modelos no metadata
 from backend.routes import autenticacao, medicamentos, usuarios
 from backend.services.semente import inserir_medicamentos_demonstrativos
-
+from fastapi import HTTPException
+from sqlalchemy import text
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -46,3 +47,20 @@ def inicio():
 @app.get("/health", tags=["Status"])
 def health():
     return {"status": "ok"}
+
+@app.get("/health/database", tags=["Status"])
+def health_database():
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+
+        return {
+            "status": "ok",
+            "database": engine.dialect.name
+        }
+
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Não foi possível conectar ao banco de dados."
+        )
